@@ -676,8 +676,8 @@ select { cursor: pointer; }
     <div class="modal-title">Configurar Agente</div>
     <div class="modal-sub">Cole a URL do webhook n8n do agente gerador.</div>
     <div style="margin-bottom:8px;font-size:12px;font-weight:600;color:var(--text)">URL do Webhook</div>
-    <input type="text" id="webhookUrl" value="http://localhost:5678/webhook-test/gerar-trabalho"
-      placeholder="https://seu-ngrok.ngrok-free.app/webhook-test/gerar-trabalho"
+    <input type="text" id="webhookUrl" value="https://lifelike-dora-unthumped.ngrok-free.dev/webhook/gerar-trabalho"
+      placeholder="https://lifelike-dora-unthumped.ngrok-free.dev/webhook/gerar-trabalho"
       style="margin-bottom:0">
     <div class="modal-actions">
       <button class="mbtn-ghost" onclick="closeConfig()">Cancelar</button>
@@ -879,7 +879,7 @@ select { cursor: pointer; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 let tipoSelecionado = 'escolar';
-let webhookUrl = 'http://localhost:5678/webhook-test/gerar-trabalho';
+let webhookUrl = 'https://lifelike-dora-unthumped.ngrok-free.dev/webhook/gerar-trabalho';
 let conteudoGerado = '';
 
 function selectType(tipo, el) {
