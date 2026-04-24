@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduGen AI — Gerador de Trabalhos Académicos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface2: #f3f0ea;
+  --border: #e8e2d8;
+  --border2: #d4cdc0;
+  --text: #1c1814;
+  --muted: #9e9080;
+  --muted2: #6b6055;
+  --accent: #2d5a3d;
+  --accent-light: rgba(45,90,61,0.08);
+  --accent2: #8b4513;
+  --gold: #c8973a;
+  --gold-light: rgba(200,151,58,0.1);
+  --red: #c0392b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* Texture */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%23faf8f4'/%3E%3Crect width='1' height='1' fill='%23f0ece4' opacity='0.6'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top:0; z-index:50;
+  background: rgba(250,248,244,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo-icon {
+  width: 32px; height: 32px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.nav-logo-text span { color: var(--accent); font-style: italic; }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-pill:hover { border-color: var(--border2); }
+
+.ndot { width:6px;height:6px;border-radius:50%;background:var(--muted);transition:all 0.3s; }
+.ndot.on { background:#27ae60;box-shadow:0 0 6px rgba(39,174,96,0.6);animation:blink 2s infinite; }
+.ndot.err { background:var(--red); }
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* HERO */
+.hero {
+  position: relative;
+  z-index:1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 72px 32px 48px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--gold-light);
+  border: 1px solid rgba(200,151,58,0.25);
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted2);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 520px;
+  margin: 0 auto 40px;
+}
+
+/* STEPS */
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.step-num {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted2);
+  flex-shrink: 0;
+}
+
+.step.active .step-num { background: var(--accent); color: white; border-color: var(--accent); }
+.step.active { color: var(--text); font-weight: 500; }
+.step-divider { width: 24px; height: 1px; background: var(--border); }
+
+/* MAIN FORM */
+.main {
+  position: relative; z-index:1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 32px 80px;
+}
+
+/* TYPE SELECTOR */
+.type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.type-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+.type-card:hover { border-color: var(--border2); }
+.type-card.selected { border-color: var(--accent); background: var(--accent-light); }
+
+.type-icon { font-size: 24px; margin-bottom: 10px; }
+.type-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.type-sub { font-size: 12px; color: var(--muted2); line-height: 1.5; }
+
+.type-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.type-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surface2);
+  color: var(--muted2);
+  border: 1px solid var(--border);
+}
+
+.type-card.selected .type-tag { background: rgba(45,90,61,0.12); color: var(--accent); border-color: rgba(45,90,61,0.2); }
+
+/* FORM CARD */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.form-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fh-icon {
+  width: 32px; height: 32px;
+  background: var(--surface2);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  border: 1px solid var(--border);
+}
+
+.fh-title { font-size: 14px; font-weight: 600; }
+.fh-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+.req-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid rgba(200,151,58,0.2);
+}
+
+.form-body { padding: 24px; }
+
+/* Fields */
+.field { margin-bottom: 20px; }
+.field:last-child { margin-bottom: 0; }
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.field-label .req { color: var(--red); }
+
+.field-hint {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: auto;
+}
+
+input[type="text"], input[type="number"], select, textarea {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(45,90,61,0.08);
+}
+
+textarea { resize: vertical; line-height: 1.6; }
+
+select { cursor: pointer; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Char counter */
+.field-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.char-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* GENERATE BUTTON */
+.gen-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s;
+  letter-spacing: -0.3px;
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gen-btn::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+.gen-btn:hover::after { transform: translateX(100%); }
+.gen-btn:hover { background: #1e3d2a; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(45,90,61,0.3); }
+.gen-btn:disabled { opacity:0.5; cursor:not-allowed; transform:none; box-shadow:none; }
+
+.gen-spinner {
+  width:18px;height:18px;
+  border:2px solid rgba(255,255,255,0.3);
+  border-top-color:white;
+  border-radius:50%;
+  animation:spin 0.7s linear infinite;
+  display:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* PROGRESS */
+.progress-card {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  margin-bottom: 16px;
+  text-align: center;
+  animation: fadeUp 0.3s ease;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.progress-icon { font-size: 48px; margin-bottom: 16px; animation: float 2s ease-in-out infinite; }
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+.progress-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.progress-sub { font-size: 13px; color: var(--muted2); margin-bottom: 24px; }
+
+.progress-bar-wrap {
+  background: var(--surface2);
+  border-radius: 6px;
+  height: 6px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 6px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.progress-step.done { color: var(--accent); background: var(--accent-light); }
+.progress-step.active { color: var(--text); background: var(--surface2); }
+
+.ps-icon { font-size: 14px; width: 20px; text-align: center; }
+
+/* RESULT */
+.result-card {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  animation: fadeUp 0.4s ease;
+}
+
+.result-header {
+  background: var(--accent);
+  padding: 24px;
+  color: white;
+}
+
+.result-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.result-tipo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+.result-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: -0.5px;
+}
+
+.result-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.r-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.result-body { padding: 0; }
+
+.result-content {
+  padding: 24px;
+  max-height: 500px;
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text);
+  white-space: pre-wrap;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.result-content h1, .result-content h2, .result-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  margin: 20px 0 10px;
+  letter-spacing: -0.5px;
+}
+
+.result-content h1 { font-size: 22px; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+.result-content h2 { font-size: 18px; color: var(--text); }
+.result-content h3 { font-size: 15px; color: var(--muted2); }
+
+.result-actions {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btn-pdf {
+  background: var(--accent);
+  color: white;
+  flex: 1;
+}
+.btn-pdf:hover { background: #1e3d2a; }
+
+.btn-copy {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-copy:hover { border-color: var(--border2); }
+
+.btn-new {
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid rgba(200,151,58,0.2);
+}
+.btn-new:hover { background: rgba(200,151,58,0.15); }
+
+/* CONFIG MODAL */
+.overlay {
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(6px);
+  z-index:200;
+  align-items:center;
+  justify-content:center;
+}
+.overlay.open { display:flex; }
+
+.modal {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  padding:32px;
+  width:min(460px,90vw);
+  animation:fadeUp 0.3s ease;
+}
+
+.modal-title {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  margin-bottom:6px;
+  letter-spacing:-0.5px;
+}
+.modal-sub { font-size:13px;color:var(--muted2);margin-bottom:24px; }
+
+.modal-actions { display:flex;gap:10px;margin-top:20px; }
+
+.mbtn-primary {
+  flex:1;background:var(--accent);color:white;border:none;
+  border-radius:10px;padding:11px;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+  transition:opacity 0.2s;
+}
+.mbtn-primary:hover{opacity:0.85;}
+
+.mbtn-ghost {
+  padding:11px 20px;background:transparent;
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--muted2);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;cursor:pointer;
+}
+
+/* TOAST */
+.toast {
+  position:fixed;bottom:24px;right:24px;z-index:300;
+  background:var(--text);color:white;
+  border-radius:12px;padding:12px 18px;font-size:13px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.2);
+  transform:translateY(80px);opacity:0;
+  transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  max-width:320px;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:600px){
+  .type-selector{grid-template-columns:1fr;}
+  .field-row{grid-template-columns:1fr;}
+  nav{padding:0 16px;}
+  .hero{padding:48px 16px 32px;}
+  .main{padding:0 16px 60px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">📄</div>
+    <div class="nav-logo-text">Edu<span>Gen</span> AI</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-pill" onclick="openConfig()">
+      <div class="ndot" id="ndot"></div>
+      <span id="navStatus">Configurar</span>
+    </div>
+  </div>
+</nav>
+
+<!-- CONFIG MODAL -->
+<div class="overlay" id="configOverlay" onclick="closeIfOut(event)">
+  <div class="modal">
+    <div class="modal-title">Configurar Agente</div>
+    <div class="modal-sub">Cole a URL do webhook n8n do agente gerador.</div>
+    <div style="margin-bottom:8px;font-size:12px;font-weight:600;color:var(--text)">URL do Webhook</div>
+    <input type="text" id="webhookUrl" value="http://localhost:5678/webhook-test/gerar-trabalho"
+      placeholder="https://seu-ngrok.ngrok-free.app/webhook-test/gerar-trabalho"
+      style="margin-bottom:0">
+    <div class="modal-actions">
+      <button class="mbtn-ghost" onclick="closeConfig()">Cancelar</button>
+      <button class="mbtn-primary" onclick="saveConfig()">Guardar e testar</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Powered by IA · Groq LLaMA 3.3</div>
+  <h1>Gera o teu<br><em>trabalho académico</em><br>com IA</h1>
+  <p class="hero-sub">Introduz o tema, as informações relevantes e recebe um trabalho completo — estruturado, em português de Angola, pronto para entregar.</p>
+
+  <div class="steps">
+    <div class="step active"><div class="step-num">1</div> Escolher tipo</div>
+    <div class="step-divider"></div>
+    <div class="step active"><div class="step-num">2</div> Preencher dados</div>
+    <div class="step-divider"></div>
+    <div class="step" id="step3"><div class="step-num">3</div> Gerar trabalho</div>
+    <div class="step-divider"></div>
+    <div class="step" id="step4"><div class="step-num">4</div> Descarregar PDF</div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TIPO -->
+  <div class="type-selector" id="typeSelector">
+    <div class="type-card selected" onclick="selectType('escolar', this)">
+      <div class="type-icon">📚</div>
+      <div class="type-title">Trabalho Escolar</div>
+      <div class="type-sub">Para defesa escolar, ensino básico e médio. Estrutura simples e objectiva.</div>
+      <div class="type-tags">
+        <span class="type-tag">Capa</span>
+        <span class="type-tag">Introdução</span>
+        <span class="type-tag">Desenvolvimento</span>
+        <span class="type-tag">Conclusão</span>
+        <span class="type-tag">Bibliografia</span>
+      </div>
+    </div>
+    <div class="type-card" onclick="selectType('tcc', this)">
+      <div class="type-icon">🎓</div>
+      <div class="type-title">TCC / Monografia</div>
+      <div class="type-sub">Para universidade e institutos. Estrutura completa com todos os elementos académicos.</div>
+      <div class="type-tags">
+        <span class="type-tag">Capa</span>
+        <span class="type-tag">Resumo</span>
+        <span class="type-tag">Fundamentação</span>
+        <span class="type-tag">Metodologia</span>
+        <span class="type-tag">Referências</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div class="form-header">
+      <div class="form-header-left">
+        <div class="fh-icon">✍️</div>
+        <div>
+          <div class="fh-title">Dados do Trabalho</div>
+          <div class="fh-sub">Preenche com atenção — quanto mais detalhe, melhor o resultado</div>
+        </div>
+      </div>
+      <span class="req-badge">OBRIGATÓRIO *</span>
+    </div>
+
+    <div class="form-body">
+
+      <div class="field">
+        <div class="field-label">
+          Tema do Trabalho <span class="req">*</span>
+          <span class="field-hint">Sê específico</span>
+        </div>
+        <input type="text" id="tema" placeholder="Ex: O impacto da tecnologia na educação em Angola" maxlength="200" oninput="countChars('tema','temaCount',200)">
+        <div class="field-footer">
+          <span class="char-hint">Ex: A Independência de Angola e os seus efeitos sociais</span>
+          <span class="char-hint"><span id="temaCount">0</span>/200</span>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">Nome do Aluno <span class="req">*</span></div>
+          <input type="text" id="nomeAluno" placeholder="Nome completo">
+        </div>
+        <div class="field">
+          <div class="field-label">Instituição</div>
+          <input type="text" id="instituicao" placeholder="Ex: IMNE, PUNIV, UCAN...">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">Curso / Disciplina</div>
+          <input type="text" id="curso" placeholder="Ex: Gestão, Direito, Informática...">
+        </div>
+        <div class="field">
+          <div class="field-label">Ano Lectivo</div>
+          <input type="text" id="anoLectivo" placeholder="Ex: 2024/2025">
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          Informações Relevantes <span class="req">*</span>
+          <span class="field-hint">Pontos que quer ver no trabalho</span>
+        </div>
+        <textarea id="infoRelevantes" rows="5"
+          placeholder="Ex: — O trabalho deve abordar a história de Angola antes e após a independência&#10;— Incluir dados sobre crescimento económico&#10;— Mencionar o papel da MPLA e UNITA&#10;— Falar sobre a educação no período colonial vs actual" oninput="countChars('infoRelevantes','infoCount',2000)"></textarea>
+        <div class="field-footer">
+          <span class="char-hint">Quanto mais detalhes deres, melhor será o trabalho</span>
+          <span class="char-hint"><span id="infoCount">0</span>/2000</span>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">Número de Páginas</div>
+          <select id="numPaginas">
+            <option value="10">~10 páginas</option>
+            <option value="15">~15 páginas</option>
+            <option value="20" selected>~20 páginas</option>
+            <option value="25">~25 páginas</option>
+            <option value="30">~30 páginas (máximo)</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label">Orientador / Professor</div>
+          <input type="text" id="orientador" placeholder="Nome do orientador (opcional)">
+        </div>
+      </div>
+
+      <button class="gen-btn" id="genBtn" onclick="gerarTrabalho()">
+        <div class="gen-spinner" id="genSpinner"></div>
+        <span id="genBtnLabel">📄 Gerar Trabalho Completo</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-card" id="progressCard">
+    <div class="progress-icon">📝</div>
+    <div class="progress-title">A gerar o teu trabalho...</div>
+    <div class="progress-sub" id="progressSub">Isto pode demorar 30 a 60 segundos. Não feches a página.</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-align:right;margin-top:4px" id="progressPct">0%</div>
+    <div class="progress-steps" id="progressSteps">
+      <div class="progress-step" id="ps1"><div class="ps-icon">⏳</div> A receber os dados...</div>
+      <div class="progress-step" id="ps2"><div class="ps-icon">⏳</div> A analisar o tema com IA...</div>
+      <div class="progress-step" id="ps3"><div class="ps-icon">⏳</div> A gerar a estrutura do trabalho...</div>
+      <div class="progress-step" id="ps4"><div class="ps-icon">⏳</div> A escrever o conteúdo...</div>
+      <div class="progress-step" id="ps5"><div class="ps-icon">⏳</div> A formatar e preparar o PDF...</div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="resultCard">
+    <div class="result-header">
+      <div class="result-header-top">
+        <div>
+          <div class="result-tipo" id="resTipo">TRABALHO ESCOLAR</div>
+          <div class="result-title" id="resTema">—</div>
+        </div>
+        <div style="font-size:32px">✅</div>
+      </div>
+      <div class="result-meta">
+        <div class="r-meta-item">👤 <span id="resAluno">—</span></div>
+        <div class="r-meta-item">🏫 <span id="resInst">—</span></div>
+        <div class="r-meta-item">📅 <span id="resAno">—</span></div>
+      </div>
+    </div>
+
+    <div class="result-body">
+      <div class="result-content" id="resultContent"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="action-btn btn-pdf" onclick="downloadPDF()">
+        📥 Descarregar PDF
+      </button>
+      <button class="action-btn btn-copy" onclick="copyContent()">
+        📋 Copiar texto
+      </button>
+      <button class="action-btn btn-new" onclick="novoTrabalho()">
+        ✨ Novo trabalho
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+let tipoSelecionado = 'escolar';
+let webhookUrl = 'http://localhost:5678/webhook-test/gerar-trabalho';
+let conteudoGerado = '';
+
+function selectType(tipo, el) {
+  tipoSelecionado = tipo;
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function countChars(inputId, countId, max) {
+  const v = document.getElementById(inputId).value.length;
+  document.getElementById(countId).textContent = v;
+}
+
+// Config
+function openConfig() {
+  document.getElementById('configOverlay').classList.add('open');
+}
+function closeConfig() {
+  document.getElementById('configOverlay').classList.remove('open');
+}
+function closeIfOut(e) {
+  if (e.target === document.getElementById('configOverlay')) closeConfig();
+}
+
+async function saveConfig() {
+  webhookUrl = document.getElementById('webhookUrl').value;
+  const dot = document.getElementById('ndot');
+  const lbl = document.getElementById('navStatus');
+  dot.className = 'ndot'; lbl.textContent = 'Testando...';
+  try {
+    const r = await fetch(webhookUrl, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ping: true}),
+      signal: AbortSignal.timeout(5000)
+    });
+    dot.className = 'ndot on'; lbl.textContent = 'Conectado';
+    toast('✅ Agente conectado com sucesso!');
+  } catch {
+    dot.className = 'ndot err'; lbl.textContent = 'Sem ligação';
+    toast('❌ Não foi possível conectar. Verifica a URL e o ngrok.');
+  }
+  closeConfig();
+}
+
+// Progress animation
+function animateProgress(steps, duration) {
+  const fills = [20, 40, 60, 80, 100];
+  steps.forEach((id, i) => {
+    setTimeout(() => {
+      if (i > 0) {
+        const prev = document.getElementById(steps[i-1]);
+        if(prev){ prev.classList.remove('active'); prev.classList.add('done'); prev.querySelector('.ps-icon').textContent = '✅'; }
+      }
+      const el = document.getElementById(id);
+      if(el){ el.classList.add('active'); el.querySelector('.ps-icon').textContent = '⚡'; }
+      document.getElementById('progressFill').style.width = fills[i] + '%';
+      document.getElementById('progressPct').textContent = fills[i] + '%';
+    }, (duration / steps.length) * i);
+  });
+}
+
+async function gerarTrabalho() {
+  const tema = document.getElementById('tema').value.trim();
+  const info = document.getElementById('infoRelevantes').value.trim();
+  const aluno = document.getElementById('nomeAluno').value.trim();
+
+  if (!tema) { toast('⚠️ O tema do trabalho é obrigatório'); return; }
+  if (!info) { toast('⚠️ Adiciona pelo menos algumas informações relevantes'); return; }
+  if (!aluno) { toast('⚠️ Introduz o nome do aluno'); return; }
+
+  const payload = {
+    tipo: tipoSelecionado,
+    tema,
+    aluno,
+    instituicao: document.getElementById('instituicao').value,
+    curso: document.getElementById('curso').value,
+    anoLectivo: document.getElementById('anoLectivo').value,
+    orientador: document.getElementById('orientador').value,
+    paginas: document.getElementById('numPaginas').value,
+    infoRelevantes: info
+  };
+
+  // UI
+  document.getElementById('genBtn').disabled = true;
+  document.getElementById('genSpinner').style.display = 'block';
+  document.getElementById('genBtnLabel').textContent = 'A gerar...';
+  document.getElementById('progressCard').style.display = 'block';
+  document.getElementById('resultCard').style.display = 'none';
+
+  // Animate steps over ~45s
+  animateProgress(['ps1','ps2','ps3','ps4','ps5'], 45000);
+
+  try {
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    // Mark all done
+    ['ps1','ps2','ps3','ps4','ps5'].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('active'); el.classList.add('done');
+      el.querySelector('.ps-icon').textContent = '✅';
+    });
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+
+    setTimeout(() => {
+      document.getElementById('progressCard').style.display = 'none';
+      showResult(data, payload);
+    }, 800);
+
+  } catch(e) {
+    document.getElementById('progressCard').style.display = 'none';
+    toast('❌ Erro ao conectar ao agente. Verifica o ngrok e o n8n.');
+  }
+
+  document.getElementById('genBtn').disabled = false;
+  document.getElementById('genSpinner').style.display = 'none';
+  document.getElementById('genBtnLabel').textContent = '📄 Gerar Trabalho Completo';
+}
+
+function showResult(data, payload) {
+  const conteudo = data.trabalho || data.conteudo || data.texto || JSON.stringify(data, null, 2);
+  conteudoGerado = conteudo;
+
+  document.getElementById('resTipo').textContent = payload.tipo === 'escolar' ? 'TRABALHO ESCOLAR' : 'TCC / MONOGRAFIA';
+  document.getElementById('resTema').textContent = payload.tema;
+  document.getElementById('resAluno').textContent = payload.aluno;
+  document.getElementById('resInst').textContent = payload.instituicao || 'Não indicada';
+  document.getElementById('resAno').textContent = payload.anoLectivo || '—';
+
+  // Render markdown-like content
+  const html = conteudo
+    .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+    .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+    .replace(/\n\n/g, '</p><p>')
+    .replace(/^(?!<[h|p])/gm, '<p>')
+    ;
+
+  document.getElementById('resultContent').innerHTML = `<p>${html}</p>`;
+  document.getElementById('resultCard').style.display = 'block';
+
+  document.getElementById('step3').classList.add('active');
+  document.getElementById('step4').classList.add('active');
+
+  document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast('✅ Trabalho gerado com sucesso!');
+}
+
+function downloadPDF() {
+  try {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+
+    const tema = document.getElementById('tema').value;
+    const aluno = document.getElementById('nomeAluno').value;
+    const inst = document.getElementById('instituicao').value;
+    const ano = document.getElementById('anoLectivo').value;
+
+    // Normas ABNT/académicas Angola
+    // Margens: esquerda 3cm, direita 2cm, superior 3cm, inferior 2cm
+    const mLeft = 30;   // 3cm
+    const mRight = 20;  // 2cm
+    const mTop = 30;    // 3cm
+    const mBottom = 20; // 2cm
+    const pageW = 210;
+    const pageH = 297;
+    const maxW = pageW - mLeft - mRight; // 160mm de texto
+    const bodySize = 12;   // Times 12pt padrão académico
+    const lineH = 6.5;     // espaçamento 1.5 linhas
+    let y = mTop;
+    let currentPage = 1;
+
+    function checkPage(extraSpace = 0) {
+      if (y + extraSpace > pageH - mBottom) {
+        doc.addPage();
+        currentPage++;
+        y = mTop;
+      }
+    }
+
+    function addPageNumber() {
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(100, 100, 100);
+      doc.text(String(currentPage), pageW - mRight, pageH - 10, { align: 'right' });
+    }
+
+    // ── CAPA (página 1) ──
+    // Cabeçalho verde
+    doc.setFillColor(45, 90, 61);
+    doc.rect(0, 0, pageW, 55, 'F');
+
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'bold');
+    doc.text((inst || 'Instituição de Ensino').toUpperCase(), pageW/2, 22, { align: 'center' });
+
+    const curso = document.getElementById('curso').value;
+    if (curso) {
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'normal');
+      doc.text(curso, pageW/2, 32, { align: 'center' });
+    }
+
+    // Linha dourada
+    doc.setDrawColor(200, 151, 58);
+    doc.setLineWidth(1);
+    doc.line(mLeft, 56, pageW - mRight, 56);
+
+    // Tema centralizado no meio da página
+    doc.setTextColor(28, 24, 20);
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    const temaWrapped = doc.splitTextToSize(tema.toUpperCase(), maxW);
+    const temaY = 120 - (temaWrapped.length * 10) / 2;
+    doc.text(temaWrapped, pageW/2, temaY, { align: 'center' });
+
+    // Linha separadora
+    doc.setDrawColor(200, 151, 58);
+    doc.setLineWidth(0.5);
+    doc.line(mLeft + 20, temaY + temaWrapped.length * 10 + 8, pageW - mRight - 20, temaY + temaWrapped.length * 10 + 8);
+
+    // Dados do aluno — parte inferior
+    let capaY = 200;
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(28, 24, 20);
+
+    const orient = document.getElementById('orientador').value;
+    const infoLines = [
+      aluno ? `Aluno: ${aluno}` : null,
+      orient ? `Orientador: ${orient}` : null,
+      ano ? `Ano Lectivo: ${ano}` : null,
+    ].filter(Boolean);
+
+    infoLines.forEach(line => {
+      doc.text(line, pageW/2, capaY, { align: 'center' });
+      capaY += 10;
+    });
+
+    // Cidade e ano no rodapé da capa
+    doc.setFontSize(11);
+    doc.text(`Luanda, ${new Date().getFullYear()}`, pageW/2, 275, { align: 'center' });
+
+    // Linha rodapé
+    doc.setDrawColor(45, 90, 61);
+    doc.setLineWidth(2);
+    doc.line(0, 285, pageW, 285);
+    doc.setFillColor(45, 90, 61);
+    doc.rect(0, 285, pageW, 12, 'F');
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(8);
+    doc.text('EduGen AI — Gerador de Trabalhos Académicos', pageW/2, 293, { align: 'center' });
+
+    // ── CONTEÚDO (página 2 em diante) ──
+    doc.addPage();
+    currentPage = 2;
+    y = mTop;
+
+    doc.setTextColor(28, 24, 20);
+
+    const lines = conteudoGerado.split('\n');
+
+    lines.forEach(line => {
+
+      if (line.startsWith('# ')) {
+        // Título principal H1
+        checkPage(20);
+        y += 6;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.setTextColor(45, 90, 61);
+        const txt = line.replace(/^# /, '').toUpperCase();
+        const wrapped = doc.splitTextToSize(txt, maxW);
+        doc.text(wrapped, mLeft, y);
+        y += wrapped.length * 8 + 2;
+        // Linha abaixo do título
+        doc.setDrawColor(45, 90, 61);
+        doc.setLineWidth(0.4);
+        doc.line(mLeft, y, mLeft + 60, y);
+        y += 6;
+        doc.setTextColor(28, 24, 20);
+
+      } else if (line.startsWith('## ')) {
+        // Subtítulo H2
+        checkPage(14);
+        y += 5;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.setTextColor(28, 24, 20);
+        const txt = line.replace(/^## /, '');
+        const wrapped = doc.splitTextToSize(txt, maxW);
+        doc.text(wrapped, mLeft, y);
+        y += wrapped.length * lineH + 3;
+
+      } else if (line.startsWith('### ')) {
+        // Sub-subtítulo H3
+        checkPage(12);
+        y += 3;
+        doc.setFont('helvetica', 'bolditalic');
+        doc.setFontSize(11);
+        doc.setTextColor(70, 70, 70);
+        const txt = line.replace(/^### /, '');
+        const wrapped = doc.splitTextToSize(txt, maxW);
+        doc.text(wrapped, mLeft, y);
+        y += wrapped.length * lineH + 2;
+        doc.setTextColor(28, 24, 20);
+
+      } else if (line.trim() === '') {
+        // Linha vazia — pequeno espaço entre parágrafos
+        y += lineH * 0.4;
+
+      } else {
+        // Parágrafo normal — com indentação académica
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(bodySize);
+        doc.setTextColor(28, 24, 20);
+
+        // Limpar markdown residual
+        const cleanLine = line
+          .replace(/\*\*(.+?)\*\*/g, '$1')
+          .replace(/\*(.+?)\*/g, '$1')
+          .replace(/^[-•]\s/, '  • ');
+
+        const wrapped = doc.splitTextToSize(cleanLine, maxW);
+        wrapped.forEach((wl, idx) => {
+          checkPage(lineH + 2);
+          // Indentação no primeiro wrap de cada parágrafo
+          const xPos = (idx === 0 && !cleanLine.startsWith('  •')) ? mLeft + 10 : mLeft;
+          doc.text(wl, xPos, y);
+          y += lineH;
+        });
+        y += 2; // espaço entre parágrafos
+      }
+    });
+
+    // Numeração em todas as páginas (excepto capa)
+    const total = doc.getNumberOfPages();
+    for (let i = 2; i <= total; i++) {
+      doc.setPage(i);
+      doc.setFontSize(10);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(120, 120, 120);
+      // Número à direita
+      doc.text(String(i - 1), pageW - mRight, pageH - 12, { align: 'right' });
+      // Linha fina no topo
+      doc.setDrawColor(220, 220, 220);
+      doc.setLineWidth(0.3);
+      doc.line(mLeft, mTop - 5, pageW - mRight, mTop - 5);
+      // Tema abreviado no cabeçalho
+      doc.setFontSize(8);
+      doc.setTextColor(160, 160, 160);
+      doc.text(tema.substring(0, 60), mLeft, mTop - 8);
+    }
+
+    const filename = tema.substring(0, 40).replace(/[^a-zA-Z0-9\s]/g,'').trim().replace(/\s+/g,'-');
+    doc.save(`${filename}-EduGen.pdf`);
+    toast(`📥 PDF gerado — ${total - 1} páginas de conteúdo!`);
+  } catch(e) {
+    toast('❌ Erro ao gerar PDF: ' + e.message);
+  }
+}
+
+function copyContent() {
+  navigator.clipboard.writeText(conteudoGerado).then(() => {
+    toast('📋 Conteúdo copiado!');
+  });
+}
+
+function novoTrabalho() {
+  document.getElementById('resultCard').style.display = 'none';
+  document.getElementById('tema').value = '';
+  document.getElementById('infoRelevantes').value = '';
+  document.getElementById('nomeAluno').value = '';
+  document.getElementById('temaCount').textContent = '0';
+  document.getElementById('infoCount').textContent = '0';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('✨ Pronto para um novo trabalho!');
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
